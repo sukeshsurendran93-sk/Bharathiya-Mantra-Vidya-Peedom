@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html class="scroll-smooth" lang="en">
 
 <head>
@@ -8,13 +7,9 @@
     <title>Bharathiya Mantra Vidya Peedom</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
         rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet" />
     <script id="tailwind-config">
         tailwind.config = {
@@ -112,14 +107,22 @@
     </script>
     <style>
         .glass {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .glass-dark {
+            background: rgba(28, 28, 25, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .saffron-glow:hover {
-            box-shadow: 0 10px 30px -10px rgba(244, 124, 60, 0.4);
+            box-shadow: 0 10px 40px -10px rgba(244, 124, 60, 0.5);
+            transform: translateY(-2px);
         }
 
         .mandala-bg {
@@ -132,9 +135,15 @@
             column-gap: 1.5rem;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) {
             .masonry {
                 column-count: 2;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .masonry {
+                column-count: 1;
             }
         }
 
@@ -142,51 +151,225 @@
             break-inside: avoid;
             margin-bottom: 1.5rem;
         }
+
+        /* Smooth reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger children */
+        .stagger-children>*:nth-child(1) {
+            transition-delay: 0ms;
+        }
+
+        .stagger-children>*:nth-child(2) {
+            transition-delay: 100ms;
+        }
+
+        .stagger-children>*:nth-child(3) {
+            transition-delay: 200ms;
+        }
+
+        .stagger-children>*:nth-child(4) {
+            transition-delay: 300ms;
+        }
+
+        .stagger-children>*:nth-child(5) {
+            transition-delay: 400ms;
+        }
+
+        .stagger-children>*:nth-child(6) {
+            transition-delay: 500ms;
+        }
+
+        /* Mobile menu animation */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #fcf9f4;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c99531;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a04100;
+        }
+
+        /* Image hover zoom */
+        .img-zoom {
+            overflow: hidden;
+        }
+
+        .img-zoom img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .img-zoom:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Quote overlay enhancement */
+        .quote-overlay {
+            background: linear-gradient(to top, rgba(71, 96, 126, 0.9), rgba(71, 96, 126, 0.4));
+        }
+
+        /* Nav link underline animation */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #a04100;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Floating animation */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Pulse glow for primary elements */
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(244, 124, 60, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 20px 5px rgba(244, 124, 60, 0.2);
+            }
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
     </style>
 </head>
 
-<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<body
+    class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed antialiased">
     <!-- TopNavBar -->
-    <nav class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-xl border-b border-white/10 shadow-sm">
+    <nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20 shadow-sm transition-all duration-300"
+        id="navbar">
         <div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
             <div class="flex items-center gap-3">
-                <img alt="Logo" class="h-12 w-auto" src="./images/logo.jpeg">
-                <span class="font-headline-md text-headline-md font-bold text-secondary hidden md:block">Bharathiya
-                    Mantra Vidya Peedom</span>
+                <img alt="Bharathiya Mantra Vidya Peedom Logo" class="h-12 w-auto rounded-lg shadow-sm"
+                    src="./images/logo.jpeg"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden h-12 w-12 bg-primary/10 rounded-lg items-center justify-center text-primary font-bold text-xl"
+                    style="display:none;">BM</div>
+                <span
+                    class="font-headline-md text-headline-md font-bold text-secondary hidden md:block leading-tight">Bharathiya<br>Mantra
+                    Vidya Peedom</span>
             </div>
+
+            <!-- Desktop Navigation -->
             <div class="hidden md:flex items-center gap-8">
-                <!-- <a class="font-label-lg text-label-lg text-tertiary-container border-b-2 border-tertiary-container pb-1 transition-colors duration-300"
-                    href="#">Home</a>
-                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-300"
-                    href="#">Online Booking</a>
-                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-300"
-                    href="#">Services</a>
-                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-300"
-                    href="#">About Us</a> -->
+                <a class="nav-link font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-300 active"
+                    href="#home">Home</a>
+                <a class="nav-link font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-300"
+                    href="#services">Services</a>
+                <a class="nav-link font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-300"
+                    href="#about">About Us</a>
+                <a class="nav-link font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-300"
+                    href="#initiatives">Initiatives</a>
+                <a class="nav-link font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-300"
+                    href="#contact">Contact</a>
             </div>
+
             <div class="flex items-center gap-4">
-                <!-- <button
-                    class="bg-primary text-on-primary px-8 py-2.5 rounded-full font-label-lg hover:bg-primary-container transition-all active:scale-95 saffron-glow">
-                    Donate
-                </button> -->
-                <!-- <button class="md:hidden text-secondary">
-                    <span class="material-symbols-outlined">menu</span>
-                </button> -->
+                <a href="#contact"
+                    class="hidden sm:inline-flex bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-lg hover:bg-primary-container transition-all active:scale-95 saffron-glow pulse-glow items-center gap-2">
+                    <span>Book Consultation</span>
+                    <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                </a>
+                <button class="md:hidden text-secondary p-2 rounded-lg hover:bg-surface-container transition-colors"
+                    id="mobile-menu-btn" aria-label="Toggle menu">
+                    <span class="material-symbols-outlined text-3xl" id="menu-icon">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div class="mobile-menu md:hidden bg-surface/95 backdrop-blur-xl border-t border-outline-variant/10"
+            id="mobile-menu">
+            <div class="px-gutter py-4 flex flex-col gap-4">
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10"
+                    href="#home">Home</a>
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10"
+                    href="#services">Services</a>
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10"
+                    href="#about">About Us</a>
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10"
+                    href="#initiatives">Initiatives</a>
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-2"
+                    href="#contact">Contact</a>
+                <a href="#contact"
+                    class="bg-primary text-on-primary px-6 py-3 rounded-full font-label-lg hover:bg-primary-container transition-all text-center mt-2">
+                    Book Consultation
+                </a>
             </div>
         </div>
     </nav>
+
     <main class="pt-20">
         <!-- Hero Section -->
-        <section class="relative h-[90vh] min-h-[600px] overflow-hidden flex items-center justify-center text-center">
-            <!-- STITCH_SHADER_START:ANIMATION_1 class="absolute inset-0 w-full h-full" -->
-            <div class="absolute inset-0 w-full h-full" style="display:block;">
+        <section id="home"
+            class="relative h-[90vh] min-h-[600px] overflow-hidden flex items-center justify-center text-center">
+            <div class="absolute inset-0 w-full h-full">
                 <canvas id="shader-canvas-ANIMATION_1" style="display:block;width:100%;height:100%"></canvas>
                 <script>
                         (function () {
                             const canvas = document.getElementById('shader-canvas-ANIMATION_1');
-
-                            // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
-                            // This fires on initial layout and whenever the element is resized.
                             function syncSize() {
                                 const w = canvas.clientWidth || 1280;
                                 const h = canvas.clientHeight || 720;
@@ -199,7 +382,6 @@
                                 new ResizeObserver(syncSize).observe(canvas);
                             }
                             syncSize();
-
                             const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
                             if (!gl) return;
                             const vs = `attribute vec2 a_position;
@@ -224,29 +406,19 @@ void main() {
     vec2 uv = v_texCoord;
     vec2 centered_uv = (uv - 0.5) * 2.0;
     centered_uv.x *= u_resolution.x / u_resolution.y;
-
-    vec3 color = vec3(0.09, 0.19, 0.30); // Deep Navy Base #17324D
-    
-    // Golden glow gradient
+    vec3 color = vec3(0.09, 0.19, 0.30);
     float dist = length(centered_uv);
-    color += vec3(0.95, 0.48, 0.23) * (1.0 - smoothstep(0.0, 1.5, dist)) * 0.3; // Saffron glow
-    
-    // Particles
+    color += vec3(0.95, 0.48, 0.23) * (1.0 - smoothstep(0.0, 1.5, dist)) * 0.3;
     for(float i = 0.0; i < 40.0; i++) {
         float h = hash(vec2(i, i * 1.5));
         vec2 p = vec2(sin(u_time * 0.2 + h * 6.28), cos(u_time * 0.15 + h * 6.28)) * 0.8;
         p += (hash(vec2(i + 10.0, h)) - 0.5) * 0.2;
-        
         float size = 0.002 + h * 0.003;
         float spark = size / length(centered_uv - p);
-        
-        vec3 sparkColor = mix(vec3(1.0, 0.8, 0.4), vec3(0.95, 0.48, 0.23), h); // Gold to Saffron
+        vec3 sparkColor = mix(vec3(1.0, 0.8, 0.4), vec3(0.95, 0.48, 0.23), h);
         color += sparkColor * pow(spark, 1.8) * (0.5 + 0.5 * sin(u_time + h * 10.0));
     }
-
-    // Subtle vignettes
     color *= 1.2 - 0.4 * dot(centered_uv, centered_uv);
-    
     gl_FragColor = vec4(color, 1.0);
 }`;
                             function cs(type, src) {
@@ -269,9 +441,6 @@ void main() {
                             const uTime = gl.getUniformLocation(prog, 'u_time');
                             const uRes = gl.getUniformLocation(prog, 'u_resolution');
                             const uMouse = gl.getUniformLocation(prog, 'u_mouse');
-
-                            // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
-                            // Shaders that need normalized coords should use: u_mouse / u_resolution.
                             let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
                             window.addEventListener('mousemove', (event) => {
                                 const rect = canvas.getBoundingClientRect();
@@ -282,7 +451,6 @@ void main() {
                                     mouse.y = ny * canvas.height;
                                 }
                             });
-
                             function render(t) {
                                 if (typeof ResizeObserver === 'undefined') syncSize();
                                 gl.viewport(0, 0, canvas.width, canvas.height);
@@ -296,363 +464,665 @@ void main() {
                         })();
                 </script>
             </div>
-            <!-- STITCH_SHADER_END:ANIMATION_1 -->
+            <!-- Gradient overlay for better text readability -->
+            <div
+                class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40 pointer-events-none">
+            </div>
+
             <div class="relative z-10 max-w-4xl px-gutter mx-auto">
-                <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-6 drop-shadow-lg">
+                <div
+                    class="inline-block mb-6 px-4 py-1.5 rounded-full glass text-white/90 font-label-lg text-sm tracking-wider uppercase">
+                    Est. 2016 • Thiruvananthapuram, Kerala
+                </div>
+                <h1
+                    class="font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-6 drop-shadow-2xl leading-tight">
                     ചിദാനന്ദ രൂപ ശിവോഹം ശിവോഹം
                 </h1>
-                <p class="font-body-lg text-body-lg text-white/90 mb-10 max-w-2xl mx-auto drop-shadow-md">
+                <p
+                    class="font-body-lg text-body-lg text-white/95 mb-10 max-w-2xl mx-auto drop-shadow-lg leading-relaxed">
                     Parasychic - Astrological - Spiritual Consultations, Homas, Poojas, Rituals and all Hindu Spiritual
-                    Services.
-                    Performed by experienced and qualified priests with traditional Vedic & tribal knowledge and
-                    practices.
-                    Remedies for black magic, navagraha doshas, paranormal activities, Vastu and other spiritual
+                    Services. Performed by experienced and qualified priests with traditional Vedic & tribal knowledge
+                    and
+                    practices. Remedies for black magic, navagraha doshas, paranormal activities, Vastu and other
+                    spiritual
                     concerns.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <button
-                        class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-lg hover:bg-primary-container transition-all saffron-glow">
-                        Online Consultation
-                    </button>
-                    <button
-                        class="glass text-on-surface px-10 py-4 rounded-full font-label-lg hover:bg-white/40 transition-all">
-                        Contact Us
-                    </button>
+                    <a href="#contact"
+                        class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-lg hover:bg-primary-container transition-all active:scale-95 saffron-glow inline-flex items-center justify-center gap-2">
+                        <span>Online Consultation</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                    <a href="#contact"
+                        class="glass text-white px-10 py-4 rounded-full font-label-lg hover:bg-white/30 transition-all inline-flex items-center justify-center gap-2 border-white/40">
+                        <span>Contact Us</span>
+                        <span class="material-symbols-outlined">phone</span>
+                    </a>
                 </div>
             </div>
+
+            <!-- Scroll indicator -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
+                <a href="#services"
+                    class="text-white/70 hover:text-white transition-colors flex flex-col items-center gap-2">
+                    <span class="text-xs font-label-lg tracking-widest uppercase">Scroll</span>
+                    <span class="material-symbols-outlined text-2xl">expand_more</span>
+                </a>
+            </div>
         </section>
+
         <!-- Floating Cards Overlay -->
-        <section class="relative z-20 -mt-24 px-gutter max-w-container-max mx-auto">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Card 1 -->
+        <section id="services" class="relative z-20 -mt-24 px-gutter max-w-container-max mx-auto mb-20">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
                 <div
-                    class="glass p-8 rounded-[24px] hover:translate-y-[-8px] transition-transform duration-500 shadow-lg group">
+                    class="glass-dark p-8 rounded-[24px] hover:translate-y-[-8px] transition-all duration-500 shadow-xl group text-white">
                     <div
-                        class="w-14 h-14 bg-secondary-container rounded-full flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-tertiary-fixed mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                         <span class="material-symbols-outlined text-3xl">business_center</span>
                     </div>
-                    <h3 class="font-headline-md text-headline-md mb-2">Career and Job Issues</h3>
-                    <p class="text-on-surface-variant font-body-md">Consult on job opportunities, promotions, career
-                        growth, and work-related challenges.</p>
+                    <h3 class="font-headline-md text-headline-md mb-2 text-white">Career and Job Issues</h3>
+                    <p class="text-white/70 font-body-md leading-relaxed">Consult on job opportunities, promotions,
+                        career growth, and work-related challenges.</p>
                 </div>
-                <!-- Card 2 -->
                 <div
-                    class="glass p-8 rounded-[24px] hover:translate-y-[-8px] transition-transform duration-500 shadow-lg group">
+                    class="glass-dark p-8 rounded-[24px] hover:translate-y-[-8px] transition-all duration-500 shadow-xl group text-white">
                     <div
-                        class="w-14 h-14 bg-secondary-container rounded-full flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-tertiary-fixed mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                         <span class="material-symbols-outlined text-3xl">family_star</span>
                     </div>
-                    <h3 class="font-headline-md text-headline-md mb-2">Marriage and Relationship Issues</h3>
-                    <p class="text-on-surface-variant font-body-md">Personalized guidance to strengthen bonds, resolve
-                        conflicts, and ensure marital harmony.</p>
+                    <h3 class="font-headline-md text-headline-md mb-2 text-white">Marriage and Relationship</h3>
+                    <p class="text-white/70 font-body-md leading-relaxed">Personalized guidance to strengthen bonds,
+                        resolve conflicts, and ensure marital harmony.</p>
                 </div>
-                <!-- Card 3 -->
                 <div
-                    class="glass p-8 rounded-[24px] hover:translate-y-[-8px] transition-transform duration-500 shadow-lg group">
+                    class="glass-dark p-8 rounded-[24px] hover:translate-y-[-8px] transition-all duration-500 shadow-xl group text-white">
                     <div
-                        class="w-14 h-14 bg-secondary-container rounded-full flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-tertiary-fixed mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                         <span class="material-symbols-outlined text-3xl">health_and_safety</span>
                     </div>
-                    <h3 class="font-headline-md text-headline-md mb-2">Health and Wellness</h3>
-                    <p class="text-on-surface-variant font-body-md">Physical, mental, and emotional well-being support
-                        through spiritual guidance.</p>
+                    <h3 class="font-headline-md text-headline-md mb-2 text-white">Health and Wellness</h3>
+                    <p class="text-white/70 font-body-md leading-relaxed">Physical, mental, and emotional well-being
+                        support through spiritual guidance.</p>
                 </div>
-                <!-- Card 4 -->
                 <div
-                    class="glass p-8 rounded-[24px] hover:translate-y-[-8px] transition-transform duration-500 shadow-lg group">
+                    class="glass-dark p-8 rounded-[24px] hover:translate-y-[-8px] transition-all duration-500 shadow-xl group text-white">
                     <div
-                        class="w-14 h-14 bg-secondary-container rounded-full flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-tertiary-fixed mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                         <span class="material-symbols-outlined text-3xl">child_care</span>
                     </div>
-                    <h3 class="font-headline-md text-headline-md mb-2">Childbirth and Conception</h3>
-                    <p class="text-on-surface-variant font-body-md">Guidance for fertility, pregnancy, and safe
+                    <h3 class="font-headline-md text-headline-md mb-2 text-white">Childbirth and Conception</h3>
+                    <p class="text-white/70 font-body-md leading-relaxed">Guidance for fertility, pregnancy, and safe
                         childbirth using ancient wisdom and practices.</p>
                 </div>
             </div>
         </section>
+
         <!-- About Section -->
-        <section class="py-stack-lg bg-white relative overflow-hidden">
-            <div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-                <div class="relative">
-                    <div class="rounded-[24px] overflow-hidden shadow-2xl relative z-10">
+        <section id="about" class="py-stack-lg bg-white relative overflow-hidden">
+            <div
+                class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2">
+            </div>
+            <div
+                class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative">
+                <div class="relative reveal">
+                    <div class="rounded-[24px] overflow-hidden shadow-2xl relative z-10 img-zoom">
                         <img class="w-full h-full object-cover aspect-[4/5]"
-                            data-alt="A serene landscape of a modern spiritual center nestled in a lush green valley, bathed in golden hour sunlight. The architecture is minimalist with clean lines and large glass windows, reflecting a peaceful and contemplative atmosphere. The color palette is warm with creams, soft oranges, and natural wood tones, evoking a sense of divine elegance and tranquility."
-                            src="./images/LocationImage.jpg" />
+                            alt="A serene landscape of a modern spiritual center nestled in a lush green valley, bathed in golden hour sunlight"
+                            src="./images/logo.jpeg" loading="lazy" />
                     </div>
                     <div
-                        class="absolute -bottom-8 -right-8 glass p-8 rounded-2xl hidden md:block z-20 shadow-xl max-w-[240px]">
-                        <p class="italic font-headline-md text-primary mb-2">"When you prefer to be a sage... it doesn't
-                            mean that you are spiritual.. But when you prefer to be a human of love.. You will cherish
-                            the bliss of spirituality.."</p>
-                        <p class="font-label-sm">- Dr. Amal Sanathanam</p>
+                        class="absolute -bottom-8 -right-8 glass-dark p-8 rounded-2xl hidden md:block z-20 shadow-xl max-w-[280px] text-white">
+                        <span class="material-symbols-outlined text-4xl text-primary-fixed mb-3">format_quote</span>
+                        <p class="italic font-headline-md text-white/90 mb-4 leading-relaxed">"When you prefer to be a
+                            sage... it doesn't mean that you are spiritual.. But when you prefer to be a human of love..
+                            You will cherish the bliss of spirituality.."</p>
+                        <p class="font-label-sm text-white/60">- Dr. Amal Sanathanam</p>
+                    </div>
+                    <!-- Decorative elements -->
+                    <div class="absolute -top-4 -left-4 w-24 h-24 border-2 border-primary/20 rounded-[24px] -z-0"></div>
+                    <div class="absolute -bottom-4 -right-4 w-32 h-32 border-2 border-secondary/20 rounded-[24px] -z-0">
                     </div>
                 </div>
-                <div>
-                    <span class="text-primary font-label-lg tracking-[0.2em] uppercase mb-4 block">Our Journey</span>
-                    <h2 class="font-headline-lg text-headline-lg mb-6">What is Our Mission?</h2>
+                <div class="reveal">
+                    <span
+                        class="text-primary font-label-lg tracking-[0.2em] uppercase mb-4 block flex items-center gap-3">
+                        <span class="w-8 h-[2px] bg-primary"></span>
+                        Our Journey
+                    </span>
+                    <h2 class="font-headline-lg text-headline-lg mb-6 leading-tight">What is Our Mission?</h2>
                     <p class="text-on-surface-variant font-body-lg mb-8 leading-relaxed">
                         BMVP is a Research organization related with parasychology - Paranormal and colloquial cultures
                         which have a straight mission that is focusing to the great Indian Saga. We emerged for the
                         revolution that is hipping up the science, word and word beyond scultpures of foot depthed
                         rituals and humanitical blossoms of the land --- BHARATH.
-                        <br>
+                    </p>
+                    <p class="text-on-surface-variant font-body-lg mb-8 leading-relaxed">
                         We have to work for the establishment of Indian Parasychic Therories which should be a mount of
                         knowledge that have a power to coordinate whole world. Under these concepts BMVP is equal to a
                         humanitical spiritual junctures for all minds seeking to the universe. We with the whole world
                         is the bliss from the universe and the cosmic body like a clustured oyster.
                     </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center gap-3 px-5 py-3 bg-surface-container rounded-xl">
+                            <span class="material-symbols-outlined text-primary">verified</span>
+                            <span class="font-label-lg text-sm">Vedic Traditions</span>
+                        </div>
+                        <div class="flex items-center gap-3 px-5 py-3 bg-surface-container rounded-xl">
+                            <span class="material-symbols-outlined text-primary">verified</span>
+                            <span class="font-label-lg text-sm">Scientific Approach</span>
+                        </div>
+                        <div class="flex items-center gap-3 px-5 py-3 bg-surface-container rounded-xl">
+                            <span class="material-symbols-outlined text-primary">verified</span>
+                            <span class="font-label-lg text-sm">Global Reach</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
+
         <!-- Initiatives Section -->
-        <section class="py-stack-lg bg-surface-container-low">
-            <div class="max-w-container-max mx-auto px-gutter text-center mb-16">
-                <h2 class="font-headline-lg text-headline-lg mb-4">Core Initiatives</h2>
-                <p class="text-on-surface-variant max-w-xl mx-auto">Transforming lives across every facet of human
-                    experience.</p>
+        <section id="initiatives" class="py-stack-lg bg-surface-container-low relative overflow-hidden">
+            <div
+                class="absolute bottom-0 left-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2">
             </div>
-            <div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Initiative Cards (6) -->
+            <div class="max-w-container-max mx-auto px-gutter text-center mb-16 reveal">
+                <span
+                    class="text-primary font-label-lg tracking-[0.2em] uppercase mb-4 block flex items-center justify-center gap-3">
+                    <span class="w-8 h-[2px] bg-primary"></span>
+                    What We Do
+                    <span class="w-8 h-[2px] bg-primary"></span>
+                </span>
+                <h2 class="font-headline-lg text-headline-lg mb-4">Core Initiatives</h2>
+                <p class="text-on-surface-variant max-w-xl mx-auto font-body-lg">Transforming lives across every facet
+                    of human experience through ancient wisdom and modern understanding.</p>
+            </div>
+            <div
+                class="max-w-container-max mx-auto px-gutter grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
                 <div
-                    class="bg-white p-8 rounded-[24px] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
+                    class="bg-white p-8 rounded-[24px] shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 group border border-transparent hover:border-primary/10">
                     <div
-                        class="w-16 h-16 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        class="w-16 h-16 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                         <span class="material-symbols-outlined text-3xl">school</span>
                     </div>
                     <h3 class="font-headline-md text-headline-md mb-3">Vedic Education</h3>
-                    <p class="text-on-surface-variant text-body-md">Traditional Gurukul-style learning for a modern
-                        generation.</p>
+                    <p class="text-on-surface-variant text-body-md leading-relaxed">Traditional Gurukul-style learning
+                        for a modern generation, preserving sacred knowledge.</p>
                 </div>
                 <div
-                    class="bg-white p-8 rounded-[24px] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
+                    class="bg-white p-8 rounded-[24px] shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 group border border-transparent hover:border-primary/10">
                     <div
-                        class="w-16 h-16 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        class="w-16 h-16 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                         <span class="material-symbols-outlined text-3xl">volunteer_activism</span>
                     </div>
                     <h3 class="font-headline-md text-headline-md mb-3">Rural Upliftment</h3>
-                    <p class="text-on-surface-variant text-body-md">Empowering villages through sustainable development
-                        and education.</p>
+                    <p class="text-on-surface-variant text-body-md leading-relaxed">Empowering villages through
+                        sustainable development and education.</p>
                 </div>
                 <div
-                    class="bg-white p-8 rounded-[24px] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
+                    class="bg-white p-8 rounded-[24px] shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 group border border-transparent hover:border-primary/10">
                     <div
-                        class="w-16 h-16 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        class="w-16 h-16 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                         <span class="material-symbols-outlined text-3xl">spa</span>
                     </div>
                     <h3 class="font-headline-md text-headline-md mb-3">Holistic Wellness</h3>
-                    <p class="text-on-surface-variant text-body-md">Yoga, meditation, and Ayurveda workshops for
-                        integrated health.</p>
+                    <p class="text-on-surface-variant text-body-md leading-relaxed">Yoga, meditation, and Ayurveda
+                        workshops for integrated health.</p>
                 </div>
                 <div
-                    class="bg-white p-8 rounded-[24px] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
+                    class="bg-white p-8 rounded-[24px] shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 group border border-transparent hover:border-primary/10">
                     <div
-                        class="w-16 h-16 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        class="w-16 h-16 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                         <span class="material-symbols-outlined text-3xl">palette</span>
                     </div>
-                    <h3 class="font-headline-md text-headline-md mb-3">Art &amp; Culture</h3>
-                    <p class="text-on-surface-variant text-body-md">Preserving and promoting spiritual heritage through
-                        the arts.</p>
+                    <h3 class="font-headline-md text-headline-md mb-3">Art & Culture</h3>
+                    <p class="text-on-surface-variant text-body-md leading-relaxed">Preserving and promoting spiritual
+                        heritage through the arts.</p>
                 </div>
                 <div
-                    class="bg-white p-8 rounded-[24px] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
+                    class="bg-white p-8 rounded-[24px] shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 group border border-transparent hover:border-primary/10">
                     <div
-                        class="w-16 h-16 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        class="w-16 h-16 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                         <span class="material-symbols-outlined text-3xl">biotech</span>
                     </div>
-                    <h3 class="font-headline-md text-headline-md mb-3">Research &amp; Archive</h3>
-                    <p class="text-on-surface-variant text-body-md">Digitizing ancient manuscripts for global
-                        accessibility.</p>
+                    <h3 class="font-headline-md text-headline-md mb-3">Research & Archive</h3>
+                    <p class="text-on-surface-variant text-body-md leading-relaxed">Digitizing ancient manuscripts for
+                        global accessibility.</p>
                 </div>
                 <div
-                    class="bg-white p-8 rounded-[24px] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
+                    class="bg-white p-8 rounded-[24px] shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 group border border-transparent hover:border-primary/10">
                     <div
-                        class="w-16 h-16 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        class="w-16 h-16 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-secondary mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                         <span class="material-symbols-outlined text-3xl">public</span>
                     </div>
                     <h3 class="font-headline-md text-headline-md mb-3">Global Outreach</h3>
-                    <p class="text-on-surface-variant text-body-md">Connecting seekers across continents through digital
-                        summits.</p>
+                    <p class="text-on-surface-variant text-body-md leading-relaxed">Connecting seekers across continents
+                        through digital summits.</p>
                 </div>
             </div>
         </section>
+
         <!-- Anniversary Banner -->
-        <section class="bg-secondary text-on-secondary py-20 relative overflow-hidden">
+        <section class="bg-secondary text-on-secondary py-24 relative overflow-hidden">
             <div class="absolute inset-0 opacity-10">
                 <div class="absolute top-0 left-0 w-full h-full mandala-bg"></div>
             </div>
-            <div class="max-w-container-max mx-auto px-gutter text-center relative z-10">
-                <!-- <div
-                    class="inline-block border border-tertiary-container px-6 py-2 rounded-full font-label-lg text-tertiary-fixed mb-6">
-                    Platinum Jubilee Celebration
-                </div> -->
-                <h2 class="font-display-lg text-display-lg mb-8 text-tertiary-fixed">10 Years of Service</h2>
-                <p class="font-body-lg mb-10 max-w-2xl mx-auto opacity-80">With the goverence of world famous cosmic -
-                    scientists.</p>
-                <!-- <button
-                    class="bg-primary text-white px-12 py-4 rounded-full font-label-lg hover:bg-primary-container transition-all shadow-2xl">
-                    View Celebration Schedule
-                </button> -->
+            <div
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-3xl">
+            </div>
+            <div class="max-w-container-max mx-auto px-gutter text-center relative z-10 reveal">
+                <div
+                    class="inline-flex items-center gap-2 border border-tertiary-container/50 px-6 py-2 rounded-full font-label-lg text-tertiary-fixed mb-8 bg-white/5 backdrop-blur-sm">
+                    <span class="material-symbols-outlined text-sm">celebration</span>
+                    <span>Milestone Celebration</span>
+                </div>
+                <h2
+                    class="font-display-lg text-display-lg-mobile md:text-display-lg mb-8 text-tertiary-fixed leading-tight">
+                    10 Years of Service</h2>
+                <p class="font-body-lg mb-10 max-w-2xl mx-auto opacity-90 leading-relaxed">With the goverence of world
+                    famous cosmic - scientists. A decade of transforming lives through spiritual wisdom and scientific
+                    inquiry.</p>
+                <div class="flex flex-wrap justify-center gap-8 mt-12">
+                    <div class="text-center">
+                        <div class="text-4xl md:text-5xl font-display-lg text-tertiary-fixed mb-2">10+</div>
+                        <div class="font-label-lg text-white/70">Years Active</div>
+                    </div>
+                    <div class="w-px h-16 bg-white/20 hidden md:block"></div>
+                    <div class="text-center">
+                        <div class="text-4xl md:text-5xl font-display-lg text-tertiary-fixed mb-2">5000+</div>
+                        <div class="font-label-lg text-white/70">Consultations</div>
+                    </div>
+                    <div class="w-px h-16 bg-white/20 hidden md:block"></div>
+                    <div class="text-center">
+                        <div class="text-4xl md:text-5xl font-display-lg text-tertiary-fixed mb-2">50+</div>
+                        <div class="font-label-lg text-white/70">Countries Reached</div>
+                    </div>
+                </div>
             </div>
         </section>
+
         <!-- Founder Section -->
-        <section class="py-stack-lg bg-surface-container relative">
-            <div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-                <div class="order-2 lg:order-1">
-                    <span class="text-primary font-label-lg tracking-[0.2em] uppercase mb-4 block">The Visionary</span>
-                    <h2 class="font-headline-lg text-headline-lg mb-8">Dr. Amal Sanathanam</h2>
+        <section class="py-stack-lg bg-surface-container relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2">
+            </div>
+            <div
+                class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative">
+                <div class="order-2 lg:order-1 reveal">
+                    <span
+                        class="text-primary font-label-lg tracking-[0.2em] uppercase mb-4 block flex items-center gap-3">
+                        <span class="w-8 h-[2px] bg-primary"></span>
+                        The Visionary
+                    </span>
+                    <h2 class="font-headline-lg text-headline-lg mb-8 leading-tight">Dr. Amal Sanathanam</h2>
                     <div class="space-y-6 text-on-surface-variant font-body-lg leading-relaxed">
                         <p>
                             V. J. Amal Dev, popularly known as Amal Sanathanam, is a parapsychologist, researcher,
                             writer, scholar, spiritualist, orator, and Malayalam YouTube vlogger from
                             Thiruvananthapuram, Kerala.
                         </p>
-
                         <p>
                             From an early age, he developed a deep interest in Sanatana Dharma, spirituality, paranormal
                             phenomena, and traditional Indian knowledge. During his higher-secondary education, his
                             meeting with the avadhoota sage Neelakanda Shiva Yogi further inspired his interest in
                             studying paranormal experiences, indigenous traditions, folklore, and occult practices.
                         </p>
-
                         <p>
-                            He holds a bachelor’s degree in Malayalam Language and Literature and has continued his
+                            He holds a bachelor's degree in Malayalam Language and Literature and has continued his
                             independent research into parapsychology, spirituality, and traditional belief systems. He
                             is also known for his cultural and nationalist views and for promoting the teachings of the
                             Bhagavad Gita and Sanatana Dharma.
                         </p>
-
                     </div>
+                    <!-- <div class="mt-8 flex flex-wrap gap-4">
+                        <a href="https://www.youtube.com/@AmalSanathanam" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-6 py-3 bg-error/10 text-error rounded-full font-label-lg hover:bg-error/20 transition-all">
+                            <span class="material-symbols-outlined">play_circle</span>
+                            <span>Watch on YouTube</span>
+                        </a>
+                    </div> -->
                 </div>
-                <div class="order-1 lg:order-2">
+                <div class="order-1 lg:order-2 reveal">
                     <div class="relative">
-                        <div
-                            class="rounded-[24px] overflow-hidden aspect-square shadow-2xl relative z-10 grayscale hover:grayscale-0 transition-all duration-700">
-                            <img class="w-full h-full object-cover"
-                                data-alt="A professional portrait of an elderly spiritual teacher with a serene and wise expression, wearing simple light-colored robes. The background is a soft, out-of-focus garden at dawn, with cool blues and warm golden highlights. The lighting is soft and flattering, emphasizing a mood of profound peace and clarity."
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOV29X5OyPrG6lU_mracBhA7PF4VYrZEtGNrBRHT48yJEnoDjySew5pIgDguPmu8bUZOccs8rLMrVN14-LIDfkiGxmKzlLnSvyKiek9AVwTRhCEM60f5fLxJ-x3ro-cX-dwLTKxmNZ3I1UHsqLt3YC67WDFyKxwRLFpDS49-LOYlMVcYfZQWZ8VANP3btFRmAhHghNV3qoxnnf-tj33O9jMVeSTjHHM6SXGUCUkJfeEAfD88tgKqrxOvYdk3AZaVeHAtI9J5pgix_B" />
+                        <div class="rounded-[24px] overflow-hidden aspect-[4/5] shadow-2xl relative z-10 img-zoom">
+                            <img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                                alt="Portrait of Dr. Amal Sanathanam, spiritual teacher and parapsychologist"
+                                src="./images/Amal.jpeg" loading="lazy" />
                         </div>
                         <div class="absolute -top-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
                         <div class="absolute -bottom-6 -left-6 w-48 h-48 bg-secondary/10 rounded-full blur-3xl"></div>
+                        <div
+                            class="absolute -bottom-4 -right-4 bg-white p-6 rounded-2xl shadow-xl z-20 hidden md:block">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-primary">workspace_premium</span>
+                                </div>
+                                <div>
+                                    <div class="font-label-lg text-on-surface font-semibold">Parapsychologist</div>
+                                    <div class="text-on-surface-variant text-sm">Researcher & Scholar</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
+
         <!-- Quotes Gallery (Masonry) -->
-        <section class="py-stack-lg bg-white px-gutter">
-            <div class="max-w-container-max mx-auto text-center mb-16">
+        <section class="py-stack-lg bg-white px-gutter relative">
+            <div class="absolute inset-0 mandala-bg opacity-50"></div>
+            <div class="max-w-container-max mx-auto text-center mb-16 relative reveal">
+                <span
+                    class="text-primary font-label-lg tracking-[0.2em] uppercase mb-4 block flex items-center justify-center gap-3">
+                    <span class="w-8 h-[2px] bg-primary"></span>
+                    Wisdom
+                    <span class="w-8 h-[2px] bg-primary"></span>
+                </span>
                 <h2 class="font-headline-lg text-headline-lg">Divine Inspirations</h2>
             </div>
-            <div class="max-w-container-max mx-auto masonry">
-                <div class="masonry-item relative group rounded-2xl overflow-hidden shadow-md">
-                    <img class="w-full h-auto"
-                        data-alt="A macro shot of a blooming white lotus flower in a dark pond, with ripples of water reflecting the soft dawn light. The style is minimalist and elegant, focusing on the purity and tranquility of the flower. Subtle warm highlights on the petals create a glowing effect."
+            <div class="max-w-container-max mx-auto masonry relative">
+                <div class="masonry-item relative group rounded-2xl overflow-hidden shadow-lg img-zoom cursor-pointer">
+                    <img class="w-full h-auto" loading="lazy"
+                        alt="A macro shot of a blooming white lotus flower in a dark pond"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw5TN9F8PiPCMgGFuDbAfJWNrFLmFTt_u52bDk8Ywh04_2vzwpjeD0cyBLc6L2RWCnOK52s2nyiSTPLBnYLW8qHmi-zzSrObelH9guLTisYenVan_fWWHRWZyyl6rNQSll57VsbQh0-M_hr0gG-JtKxDBFHhfIlO26nqukMNZ-4AXB2SEL6Mfd_I0FHgbuDV_qRjib-kfATt_3XaZwcQy9DFmsCIAs-mVu9alqClp_7mEpxO_9TtWAnfamU-q8AHH6FFSG5z8SmEEP" />
                     <div
-                        class="absolute inset-0 bg-secondary/60 flex items-center justify-center p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 backdrop-blur-sm">
-                        <p class="text-white text-center italic font-headline-md">"Be in the world, but not of the
-                            world."</p>
+                        class="quote-overlay absolute inset-0 flex items-center justify-center p-8 opacity-0 group-hover:opacity-100 transition-all duration-500 backdrop-blur-sm">
+                        <p class="text-white text-center italic font-headline-md text-xl leading-relaxed">"Be in the
+                            world, but not of the world."</p>
                     </div>
                 </div>
-                <div class="masonry-item relative group rounded-2xl overflow-hidden shadow-md">
-                    <img class="w-full h-auto"
-                        data-alt="An expansive view of the star-filled night sky over a silhouette of majestic mountain peaks. The mood is vast and contemplative, with deep navy and violet tones and sparkling white stars. The image evokes a sense of infinite cosmic wisdom and spiritual connection."
+                <div class="masonry-item relative group rounded-2xl overflow-hidden shadow-lg img-zoom cursor-pointer">
+                    <img class="w-full h-auto" loading="lazy"
+                        alt="An expansive view of the star-filled night sky over mountain peaks"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8Q4KfwDhOozS292Z3dJU5ACF7UmSjd-b5b60hcyLxtPvszuy-r47ygWodSuwEP94s-kXPz5zyy8JpaBg_aL_5XPbW2os07c_lbgIbHC9KWUrK_N3VVWqt7hRE-x8IQi7jByJfjP_Dqt8YbSjWqjw7MBRAzQgjqX_Ui95FuFkkgltnwqsQfm2z43VvybNLEVQO6eqjZRiLcPTr-Q8QsrWOeA3ZWo6vYHubJPM3AThb6Xoa_xek8iGifTXI6BOhmMVz-n2sjgETDo45" />
                     <div
-                        class="absolute inset-0 bg-secondary/60 flex items-center justify-center p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 backdrop-blur-sm">
-                        <p class="text-white text-center italic font-headline-md">"The silence within is the source of
-                            all power."</p>
+                        class="quote-overlay absolute inset-0 flex items-center justify-center p-8 opacity-0 group-hover:opacity-100 transition-all duration-500 backdrop-blur-sm">
+                        <p class="text-white text-center italic font-headline-md text-xl leading-relaxed">"The silence
+                            within is the source of all power."</p>
                     </div>
                 </div>
-                <div class="masonry-item relative group rounded-2xl overflow-hidden shadow-md">
-                    <img class="w-full h-auto"
-                        data-alt="A simple bowl of incense sticks burning, with delicate wisps of smoke rising into a shaft of warm sunlight in a minimalist stone room. The atmosphere is one of ritual and mindfulness, with soft shadows and rich earthy textures. The color palette is composed of warm grays and golden ambers."
+                <div class="masonry-item relative group rounded-2xl overflow-hidden shadow-lg img-zoom cursor-pointer">
+                    <img class="w-full h-auto" loading="lazy"
+                        alt="Incense sticks burning with delicate wisps of smoke in warm sunlight"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf7pl_5u4TaG4uhnnVB7kTU2iG17ttNL1Z4o1xGkvKI0xWnKshMCaVY6xj9VFzOMv7h_YeRtwHVb2sWm324Ppwe4TF9_G6C8NoWfHUqCVzHkKkNzOPaeoR1S0XHpFZytmkv8uDzjE3nPusbk4rTzkSQONe5y5U0z_SnqibhP-MyDVwTSm5P9IB2A4LE9HnA1uVs0Nu-SF2sPBzofTGBAp7YUBI_r1nVlIdoU-gMF0AON7dE3vkFNvS1fyZ61M8EPCXH4g8yzvlHO8s" />
                     <div
-                        class="absolute inset-0 bg-secondary/60 flex items-center justify-center p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 backdrop-blur-sm">
-                        <p class="text-white text-center italic font-headline-md">"Transformation begins with a single
-                            conscious breath."</p>
+                        class="quote-overlay absolute inset-0 flex items-center justify-center p-8 opacity-0 group-hover:opacity-100 transition-all duration-500 backdrop-blur-sm">
+                        <p class="text-white text-center italic font-headline-md text-xl leading-relaxed">
+                            "Transformation begins with a single conscious breath."</p>
                     </div>
                 </div>
-                <div class="masonry-item relative group rounded-2xl overflow-hidden shadow-md">
-                    <img class="w-full h-auto"
-                        data-alt="Close-up of weathered wooden prayer beads held in peaceful hands. The skin texture is detailed and soft, and the lighting is warm and directional, creating a sense of tactile meditation and devotion. The aesthetic is organic and premium."
+                <div class="masonry-item relative group rounded-2xl overflow-hidden shadow-lg img-zoom cursor-pointer">
+                    <img class="w-full h-auto" loading="lazy" alt="Weathered wooden prayer beads held in peaceful hands"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1CERuLjMZWIpWaeoeqF_lvC5UFUqSccAUwqmdQJYAIqnQAinV1QGut3dZzoyFQQeW0LRB9T9JuCAUQNcythSdeTfonUoL_Do38XxZtigtef7sUo5bhy4W8rNdw5368AC03gTQrQzPkJK0l2MmjjG7mZGUnvo-Y_t-Mx66GqbTB4wDkklu-9LXKwYgS68pyfxHjcyesk6i0gq9e6Xce65Fh80SqKj2WFOSdw475r-6_LSmWLpBooOd5MZkSqJita0-NClgHhtatoqS" />
                     <div
-                        class="absolute inset-0 bg-secondary/60 flex items-center justify-center p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 backdrop-blur-sm">
-                        <p class="text-white text-center italic font-headline-md">"Every action is a prayer when done
-                            with awareness."</p>
+                        class="quote-overlay absolute inset-0 flex items-center justify-center p-8 opacity-0 group-hover:opacity-100 transition-all duration-500 backdrop-blur-sm">
+                        <p class="text-white text-center italic font-headline-md text-xl leading-relaxed">"Every action
+                            is a prayer when done with awareness."</p>
                     </div>
                 </div>
-                <div class="masonry-item relative group rounded-2xl overflow-hidden shadow-md">
-                    <img class="w-full h-auto"
-                        data-alt="A sun-drenched library with high ceilings and floor-to-ceiling shelves filled with old books. A single large window lets in beams of golden light that illuminate dust motes in the air. The mood is one of profound learning and ancient wisdom. The colors are rich browns, creams, and golden yellows."
+                <div class="masonry-item relative group rounded-2xl overflow-hidden shadow-lg img-zoom cursor-pointer">
+                    <img class="w-full h-auto" loading="lazy"
+                        alt="A sun-drenched library with high ceilings and ancient books"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrBzkw-xhkEJfC7mlzN-XJwosuhe4ve3SRa5e8T2xa-0WgTL8-ZDXeSumqC6EtRWOSQOmsajg59O1iQGnjrQh7EmulMJQnstCwvIzv4DzolJn5zD-hdcAWducCwU7AvCzrolAn-mEn0iyqFR7WshF878c4CBxTHZoXEtB3NdHW25kae7ZFYvR9CLXtFyusArq_zEgz1SGEK9BU7GadmnfqcuoialUGIGCCgzBSmlmA9508dGdB_7_0vKi0_xRB2Xu8_bvb9TlyVYig" />
                     <div
-                        class="absolute inset-0 bg-secondary/60 flex items-center justify-center p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 backdrop-blur-sm">
-                        <p class="text-white text-center italic font-headline-md">"Wisdom is the light that dispels the
-                            darkness of ignorance."</p>
+                        class="quote-overlay absolute inset-0 flex items-center justify-center p-8 opacity-0 group-hover:opacity-100 transition-all duration-500 backdrop-blur-sm">
+                        <p class="text-white text-center italic font-headline-md text-xl leading-relaxed">"Wisdom is the
+                            light that dispels the darkness of ignorance."</p>
                     </div>
                 </div>
             </div>
         </section>
-        
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-stack-lg bg-surface-container-low relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full mandala-bg opacity-30"></div>
+            <div class="max-w-container-max mx-auto px-gutter relative">
+                <div class="text-center mb-16 reveal">
+                    <span
+                        class="text-primary font-label-lg tracking-[0.2em] uppercase mb-4 flex items-center justify-center gap-3">
+                        <span class="w-8 h-[2px] bg-primary"></span>
+                        Get in Touch
+                        <span class="w-8 h-[2px] bg-primary"></span>
+                    </span>
+                    <h2 class="font-headline-lg text-headline-lg mb-4">Begin Your Spiritual Journey</h2>
+                    <p class="text-on-surface-variant max-w-xl mx-auto font-body-lg">
+                        Reach out for consultations, bookings, or any spiritual guidance you may need.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+                    <!-- Column 1: Contact Details -->
+                    <div class="reveal">
+                        <div class="bg-white p-8 rounded-[24px] shadow-sm border border-outline-variant/20 h-full">
+                            <!-- Visit Us -->
+                            <div class="flex items-start gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary shrink-0">
+                                    <span class="material-symbols-outlined">location_on</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-headline-md text-headline-md mb-1">Visit Us</h3>
+                                    <p class="text-on-surface-variant">Bharathiya Mantra Vidya
+                                        Peedom<br>Thiruvananthapuram, Kerala, India</p>
+                                </div>
+                            </div>
+                            <!-- Call Us -->
+                            <div class="flex items-start gap-4 mb-6">
+                                <div
+                                    class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary shrink-0">
+                                    <span class="material-symbols-outlined">phone</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-headline-md text-headline-md mb-1">Call Us</h3>
+                                    <p class="text-on-surface-variant">+91 8921716548</p>
+                                    <p class="text-on-surface-variant text-sm mt-1">
+                                        9:00 AM - 6:00 PM IST
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Email Us -->
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary shrink-0">
+                                    <span class="material-symbols-outlined">mail</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-headline-md text-headline-md mb-1">Email Us</h3>
+                                    <p class="text-on-surface-variant">bharatheeyamantravidyapeedom@gmail.com
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Online Consultation -->
+                    <div class="reveal">
+                        <div
+                            class="bg-secondary text-white p-8 rounded-[24px] shadow-lg relative overflow-hidden h-full flex flex-col justify-center">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl">
+                            </div>
+                            <h3 class="font-headline-md text-headline-md mb-3 relative z-10">Online Consultation
+                            </h3>
+                            <p class="text-white/80 mb-6 relative z-10">
+                                Book a personal session with our experts for spiritual guidance, astrological
+                                readings, and remedial solutions.
+                            </p>
+                            <a href="https://wa.me/918921716548" target="_blank" rel="noopener noreferrer"
+                                aria-label="Book a consultation via WhatsApp"
+                                class="inline-flex items-center gap-2 bg-white text-secondary px-6 py-3 rounded-full font-label-lg hover:bg-white/90 transition-all relative z-10 w-fit">
+                                <span class="material-symbols-outlined">chat</span>
+                                <span>Book via WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
+
     <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-300 mt-16 rounded-t-[40px] relative overflow-hidden font-sans">
-        <!-- Subtle background texture -->
+    <footer class="bg-inverse-surface text-inverse-on-surface relative overflow-hidden">
         <div class="absolute inset-0 opacity-[0.03] pointer-events-none">
             <div
-                class="absolute bottom-0 right-0 w-[500px] h-[500px] mandala-bg transform translate-x-1/4 translate-y-1/4">
+                class="absolute bottom-0 right-0 w-[600px] h-[600px] mandala-bg transform translate-x-1/4 translate-y-1/4">
             </div>
         </div>
 
-        
+        <div class="max-w-container-max mx-auto px-gutter py-16 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- Brand -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <img alt="BMVP Logo" class="h-10 w-auto rounded-lg" src="./images/logo.jpeg"
+                            onerror="this.style.display='none'">
+                        <span
+                            class="font-headline-md text-xl font-bold text-inverse-primary leading-tight">Bharathiya<br>Mantra
+                            Vidya Peedom</span>
+                    </div>
+                    <p class="text-inverse-on-surface/70 text-sm leading-relaxed mb-6">
+                        A research organization dedicated to parasychology, spiritual sciences, and the preservation of
+                        Indian cultural heritage.
+                    </p>
+                </div>
 
-        <!-- Bottom Bar -->
-        <div class="border-t border-slate-800 py-6 px-6 md:px-12 text-center relative z-10">
-            <p class="text-xs text-slate-500 font-normal tracking-wide">
-                © 2026 Bharathiya Mantra Vidya Peedom. All rights reserved. Dedicated to the vision of Dr. Amal Sanathanam.
-            </p>
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-label-lg font-bold mb-6 text-white uppercase tracking-wider">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home"
+                                class="text-inverse-on-surface/80 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-inverse-on-surface/80 hover:text-white transition-colors">About
+                                Us</a></li>
+                        <li><a href="#services"
+                                class="text-inverse-on-surface/80 hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#initiatives"
+                                class="text-inverse-on-surface/80 hover:text-white transition-colors">Our
+                                Initiatives</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="font-label-lg font-bold mb-6 text-white uppercase tracking-wider">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-inverse-on-surface/80 hover:text-white transition-colors">Astrology
+                                Consultation</a></li>
+                        <li><a href="#" class="text-inverse-on-surface/80 hover:text-white transition-colors">Spiritual
+                                Healing</a></li>
+                        <li><a href="#" class="text-inverse-on-surface/80 hover:text-white transition-colors">Homas &
+                                Poojas</a></li>
+                        <li><a href="#" class="text-inverse-on-surface/80 hover:text-white transition-colors">Vastu
+                                Shastra</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-label-lg font-bold mb-6 text-white uppercase tracking-wider">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3">
+                            <span class="material-symbols-outlined text-primary-fixed mt-1">location_on</span>
+                            <span class="text-inverse-on-surface/80">Bharathiya Mantra Vidya Peedom, Thiruvananthapuram,
+                                Kerala, India</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="material-symbols-outlined text-primary-fixed mt-1">phone</span>
+                            <span class="text-inverse-on-surface/80">+91 8921716548</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="material-symbols-outlined text-primary-fixed mt-1">mail</span>
+                            <span class="text-inverse-on-surface/80">bharatheeyamantravidyapeedom@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-inverse-on-surface/60">
+                <p>&copy; 2026 Bharathiya Mantra Vidya Peedom. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
         </div>
     </footer>
+
     <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            if (mobileMenu.classList.contains('open')) {
+                menuIcon.textContent = 'close';
+            } else {
+                menuIcon.textContent = 'menu';
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                menuIcon.textContent = 'menu';
+            });
+        });
+
         // Simple intersection observer for reveal animations
         const observerOptions = {
-            threshold: 0.1
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
         };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('opacity-100', 'translate-y-0');
-                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
                 }
             });
         }, observerOptions);
 
-        document.querySelectorAll('section > div').forEach(el => {
-            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+        document.querySelectorAll('.reveal').forEach(el => {
             observer.observe(el);
         });
 
-        // Horizontal scroll button logic
-        const scrollContainer = document.querySelector('.flex.overflow-x-auto');
-        if (scrollContainer) {
-            document.querySelectorAll('button').forEach(btn => {
-                if (btn.querySelector('.material-symbols-outlined')) {
-                    const icon = btn.querySelector('.material-symbols-outlined').textContent;
-                    if (icon === 'chevron_left') {
-                        btn.addEventListener('click', () => {
-                            scrollContainer.scrollBy({ left: -400, behavior: 'smooth' });
-                        });
-                    } else if (icon === 'chevron_right') {
-                        btn.addEventListener('click', () => {
-                            scrollContainer.scrollBy({ left: 400, behavior: 'smooth' });
-                        });
-                    }
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        // Active link highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
                 }
             });
-        }
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
     </script>
 </body>
 
